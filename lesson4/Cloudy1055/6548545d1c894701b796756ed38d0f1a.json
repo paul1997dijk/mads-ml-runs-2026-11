@@ -1,0 +1,1072 @@
+{
+ "code": {
+  "commit": "db91a25d59137f1673c2ece7096df6ddf9f41939",
+  "dirty": false,
+  "remote": "https://github.com/raoulg/MADS-MachineLearning-course"
+ },
+ "lesson": 4,
+ "run": {
+  "artifacts": {
+   "architecture.json": {
+    "flops_per_image": 496996,
+    "graph": {
+     "edges": [
+      {
+       "source": 0,
+       "target": 2
+      },
+      {
+       "source": 2,
+       "target": 3
+      },
+      {
+       "source": 3,
+       "target": 4
+      },
+      {
+       "source": 1,
+       "target": 5
+      },
+      {
+       "source": 4,
+       "target": 6
+      },
+      {
+       "source": 5,
+       "target": 6
+      },
+      {
+       "source": 6,
+       "target": 7
+      },
+      {
+       "source": 7,
+       "target": 8
+      }
+     ],
+     "nodes": [
+      {
+       "attrs": {
+        "padded": true,
+        "stream": 0
+       },
+       "id": 0,
+       "input_shapes": [],
+       "kind": "input",
+       "name": "",
+       "output_shape": [
+        2,
+        3,
+        1024
+       ],
+       "params": null
+      },
+      {
+       "attrs": {
+        "padded": true,
+        "stream": 1
+       },
+       "id": 1,
+       "input_shapes": [],
+       "kind": "input",
+       "name": "",
+       "output_shape": [
+        2,
+        3,
+        58
+       ],
+       "params": null
+      },
+      {
+       "attrs": {
+        "hidden_size": 1024,
+        "out_size": 64
+       },
+       "id": 2,
+       "input_shapes": [
+        [
+         2,
+         3,
+         1024
+        ]
+       ],
+       "kind": "Projection",
+       "name": "projection",
+       "output_shape": [
+        2,
+        3,
+        64
+       ],
+       "params": 65600
+      },
+      {
+       "attrs": {
+        "hidden_size": 64
+       },
+       "id": 3,
+       "input_shapes": [
+        [
+         2,
+         3,
+         64
+        ]
+       ],
+       "kind": "Attention",
+       "name": "mixing",
+       "output_shape": [
+        2,
+        3,
+        64
+       ],
+       "params": 16640
+      },
+      {
+       "attrs": {},
+       "id": 4,
+       "input_shapes": [
+        [
+         2,
+         3,
+         64
+        ]
+       ],
+       "kind": "MaskedMeanAggregator",
+       "name": "pooling",
+       "output_shape": [
+        2,
+        64
+       ],
+       "params": 0
+      },
+      {
+       "attrs": {},
+       "id": 5,
+       "input_shapes": [
+        [
+         2,
+         3,
+         58
+        ]
+       ],
+       "kind": "MaskedMeanAggregator",
+       "name": "mean",
+       "output_shape": [
+        2,
+        58
+       ],
+       "params": 0
+      },
+      {
+       "attrs": {},
+       "id": 6,
+       "input_shapes": [
+        [
+         2,
+         64
+        ],
+        [
+         2,
+         58
+        ]
+       ],
+       "kind": "cat",
+       "name": "",
+       "output_shape": [
+        2,
+        122
+       ],
+       "params": null
+      },
+      {
+       "attrs": {
+        "hidden_size": 122,
+        "out_size": 13
+       },
+       "id": 7,
+       "input_shapes": [
+        [
+         2,
+         122
+        ]
+       ],
+       "kind": "Projection",
+       "name": "classifier",
+       "output_shape": [
+        2,
+        13
+       ],
+       "params": 1599
+      },
+      {
+       "attrs": {},
+       "id": 8,
+       "input_shapes": [
+        [
+         2,
+         13
+        ]
+       ],
+       "kind": "output",
+       "name": "",
+       "output_shape": null,
+       "params": null
+      }
+     ]
+    },
+    "input_shape": [
+     [
+      2,
+      3,
+      1024
+     ],
+     [
+      2,
+      3,
+      58
+     ]
+    ],
+    "latency_us": 19.117,
+    "layers": [
+     {
+      "depth": 0,
+      "input_shape": [],
+      "leaf": false,
+      "name": "model",
+      "output_shape": [
+       2,
+       13
+      ],
+      "params": null,
+      "type": "Opinion"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       3,
+       1024
+      ],
+      "leaf": false,
+      "name": "projection",
+      "output_shape": [
+       2,
+       3,
+       64
+      ],
+      "params": null,
+      "type": "Projection"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       3,
+       1024
+      ],
+      "leaf": true,
+      "name": "proj",
+      "output_shape": [
+       2,
+       3,
+       64
+      ],
+      "params": 65600,
+      "type": "Linear"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       3,
+       64
+      ],
+      "leaf": false,
+      "name": "mixing",
+      "output_shape": [
+       2,
+       3,
+       64
+      ],
+      "params": null,
+      "type": "Attention"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       3,
+       64
+      ],
+      "leaf": true,
+      "name": "attn",
+      "output_shape": [
+       2,
+       3,
+       64
+      ],
+      "params": 16640,
+      "type": "MultiheadAttention"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       3,
+       64
+      ],
+      "leaf": true,
+      "name": "pooling",
+      "output_shape": [
+       2,
+       64
+      ],
+      "params": 0,
+      "type": "MaskedMeanAggregator"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       3,
+       58
+      ],
+      "leaf": true,
+      "name": "mean",
+      "output_shape": [
+       2,
+       58
+      ],
+      "params": 0,
+      "type": "MaskedMeanAggregator"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       122
+      ],
+      "leaf": false,
+      "name": "classifier",
+      "output_shape": [
+       2,
+       13
+      ],
+      "params": null,
+      "type": "Projection"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       122
+      ],
+      "leaf": true,
+      "name": "proj",
+      "output_shape": [
+       2,
+       13
+      ],
+      "params": 1599,
+      "type": "Linear"
+     }
+    ],
+    "n_params": 83839,
+    "n_trainable": 83839,
+    "output_shape": [
+     2,
+     13
+    ],
+    "signature": "Linear(1024->64) > MultiheadAttention(64->64) > MaskedMeanAggregator > MaskedMeanAggregator > Linear(122->13)",
+    "summary": "===================================================================================================================\nLayer (type:depth-idx)                   Input Shape               Output Shape              Param #\n===================================================================================================================\n_Unpadded                                [2, 3, 1024]              [2, 13]                   --\n\u251c\u2500Opinion: 1-1                           --                        [2, 13]                   --\n\u2502    \u2514\u2500Projection: 2-1                   [2, 3, 1024]              [2, 3, 64]                --\n\u2502    \u2502    \u2514\u2500Linear: 3-1                  [2, 3, 1024]              [2, 3, 64]                65,600\n\u2502    \u2514\u2500Attention: 2-2                    [2, 3, 64]                [2, 3, 64]                --\n\u2502    \u2502    \u2514\u2500MultiheadAttention: 3-2      [2, 3, 64]                [2, 3, 64]                16,640\n\u2502    \u2514\u2500MaskedMeanAggregator: 2-3         [2, 3, 64]                [2, 64]                   --\n\u2502    \u2514\u2500MaskedMeanAggregator: 2-4         [2, 3, 58]                [2, 58]                   --\n\u2502    \u2514\u2500Projection: 2-5                   [2, 122]                  [2, 13]                   --\n\u2502    \u2502    \u2514\u2500Linear: 3-3                  [2, 122]                  [2, 13]                   1,599\n===================================================================================================================\nTotal params: 83,839\nTrainable params: 83,839\nNon-trainable params: 0\nTotal mult-adds (Units.MEGABYTES): 0.13\n===================================================================================================================\nInput size (MB): 0.03\nForward/backward pass size (MB): 0.00\nParams size (MB): 0.27\nEstimated Total Size (MB): 0.30\n==================================================================================================================="
+   }
+  },
+  "attrs": {
+   "accuracy": [
+    0.648,
+    0.676,
+    0.702,
+    0.732,
+    0.706,
+    0.712,
+    0.71,
+    0.71,
+    0.722,
+    0.714,
+    0.696,
+    0.704,
+    0.716,
+    0.688,
+    0.694,
+    0.7,
+    0.682,
+    0.7,
+    0.67,
+    0.68,
+    0.688,
+    0.692,
+    0.682,
+    0.694,
+    0.672,
+    0.68,
+    0.672,
+    0.674,
+    0.674,
+    0.68,
+    0.678,
+    0.688,
+    0.68,
+    0.688
+   ],
+   "architecture": "Linear(1024->64) > MultiheadAttention(64->64) > MaskedMeanAggregator > MaskedMeanAggregator > Linear(122->13)",
+   "chunks_read": 3,
+   "config": {
+    "aggregate": "mean",
+    "attention": true,
+    "dataset": "scotus",
+    "dense": false,
+    "dropout": 0.0,
+    "epochs": 100,
+    "heads": 4,
+    "lr": 0.001,
+    "max_chunks": 3,
+    "regex": true,
+    "share": 1.0,
+    "width": 64
+   },
+   "confusion": {
+    "classes": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13"
+    ],
+    "counts": [
+     [
+      77,
+      9,
+      1,
+      4,
+      0,
+      0,
+      0,
+      1,
+      9,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      64,
+      1,
+      2,
+      0,
+      1,
+      1,
+      3,
+      7,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      4,
+      34,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      4,
+      0,
+      6,
+      0,
+      0,
+      0,
+      4,
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      18,
+      1,
+      2,
+      5,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      4,
+      1,
+      1,
+      0,
+      0,
+      0,
+      79,
+      9,
+      6,
+      0,
+      4,
+      0
+     ],
+     [
+      3,
+      6,
+      2,
+      0,
+      1,
+      1,
+      4,
+      15,
+      36,
+      2,
+      0,
+      2,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      4,
+      4,
+      9,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      3,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      1,
+      0,
+      16,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "dataset": "scotus",
+   "dense": false,
+   "dim": 1024,
+   "dropout": 0.0,
+   "epochs": 100,
+   "flops_per_image": 496996,
+   "heads": 4,
+   "latency_us": 19.117,
+   "lr": 0.001,
+   "macro_f1": [
+    0.36269,
+    0.37972,
+    0.43245,
+    0.53209,
+    0.52537,
+    0.51988,
+    0.50962,
+    0.54255,
+    0.56639,
+    0.5562,
+    0.53617,
+    0.5509,
+    0.58128,
+    0.53253,
+    0.59245,
+    0.58038,
+    0.58204,
+    0.58363,
+    0.5797,
+    0.56294,
+    0.56925,
+    0.54789,
+    0.57797,
+    0.59595,
+    0.57953,
+    0.55328,
+    0.52843,
+    0.52348,
+    0.55604,
+    0.54446,
+    0.55124,
+    0.56674,
+    0.54473,
+    0.56118
+   ],
+   "macro_recall": [
+    0.36819,
+    0.39741,
+    0.43047,
+    0.51912,
+    0.51651,
+    0.49848,
+    0.51005,
+    0.56077,
+    0.56308,
+    0.56435,
+    0.53176,
+    0.54001,
+    0.58201,
+    0.51928,
+    0.58223,
+    0.59172,
+    0.58863,
+    0.59844,
+    0.58518,
+    0.55836,
+    0.57856,
+    0.52959,
+    0.58577,
+    0.59082,
+    0.56625,
+    0.54312,
+    0.52578,
+    0.4967,
+    0.55065,
+    0.53002,
+    0.53625,
+    0.55857,
+    0.52388,
+    0.54953
+   ],
+   "max_chunks": 3,
+   "metrics": {
+    "accuracy": 0.694,
+    "f1": {
+     "1": 0.81915,
+     "10": 0.4186,
+     "11": 0.75,
+     "12": 0.71111,
+     "13": 0.0,
+     "2": 0.73563,
+     "3": 0.83951,
+     "4": 0.375,
+     "5": 0.88889,
+     "6": 0.28571,
+     "7": 0.69231,
+     "8": 0.73488,
+     "9": 0.49655
+    },
+    "macro_f1": 0.59595,
+    "macro_recall": 0.59082,
+    "precision": {
+     "1": 0.88506,
+     "10": 0.375,
+     "11": 1.0,
+     "12": 0.69565,
+     "13": 0.0,
+     "2": 0.68817,
+     "3": 0.87179,
+     "4": 0.46154,
+     "5": 0.8,
+     "6": 0.33333,
+     "7": 0.69231,
+     "8": 0.71171,
+     "9": 0.49315
+    },
+    "recall": {
+     "1": 0.76238,
+     "10": 0.47368,
+     "11": 0.6,
+     "12": 0.72727,
+     "13": 0.0,
+     "2": 0.79012,
+     "3": 0.80952,
+     "4": 0.31579,
+     "5": 1.0,
+     "6": 0.25,
+     "7": 0.69231,
+     "8": 0.75962,
+     "9": 0.5
+    }
+   },
+   "n_params": 83839,
+   "n_patterns": 58,
+   "n_train": 4000,
+   "role": "trial",
+   "run_id": "6548545d1c894701b796756ed38d0f1a",
+   "session": "2026-12-08 19:05:56",
+   "share": 1.0,
+   "steps_per_epoch": 63,
+   "test_loss": [
+    1.15813,
+    1.00451,
+    0.92168,
+    0.86904,
+    0.90958,
+    0.88057,
+    0.88899,
+    0.96396,
+    0.94662,
+    0.98605,
+    1.10431,
+    1.10329,
+    1.1192,
+    1.25829,
+    1.28698,
+    1.28976,
+    1.38161,
+    1.50305,
+    1.59921,
+    1.59993,
+    1.6363,
+    1.82238,
+    1.87896,
+    1.91752,
+    2.02508,
+    2.05578,
+    2.06002,
+    2.16506,
+    2.15206,
+    2.21025,
+    2.33843,
+    2.32087,
+    2.40571,
+    2.33626
+   ],
+   "train_loss": [
+    1.65482,
+    1.00054,
+    0.84101,
+    0.73835,
+    0.65887,
+    0.59001,
+    0.53101,
+    0.46827,
+    0.45414,
+    0.37877,
+    0.34711,
+    0.3039,
+    0.27361,
+    0.2456,
+    0.22069,
+    0.1887,
+    0.18948,
+    0.14917,
+    0.15863,
+    0.1431,
+    0.10699,
+    0.08384,
+    0.07977,
+    0.07147,
+    0.0894,
+    0.10096,
+    0.09307,
+    0.08247,
+    0.0463,
+    0.04123,
+    0.0449,
+    0.0341,
+    0.05451,
+    0.05606
+   ],
+   "train_seconds": 24.397,
+   "width": 64
+  },
+  "distributions": {
+   "aggregate": {
+    "attributes": {
+     "choices": [
+      "mean",
+      "weighted"
+     ]
+    },
+    "name": "CategoricalDistribution"
+   },
+   "attention": {
+    "attributes": {
+     "choices": [
+      false,
+      true
+     ]
+    },
+    "name": "CategoricalDistribution"
+   },
+   "max_chunks": {
+    "attributes": {
+     "high": 234,
+     "log": true,
+     "low": 1,
+     "step": 1
+    },
+    "name": "IntDistribution"
+   },
+   "regex": {
+    "attributes": {
+     "choices": [
+      false,
+      true
+     ]
+    },
+    "name": "CategoricalDistribution"
+   }
+  },
+  "end_time": 1796754509484,
+  "experiment": "lesson4-notebook",
+  "intermediate": [
+   {
+    "step": 0,
+    "value": 0.3626876896978715
+   },
+   {
+    "step": 1,
+    "value": 0.379716319636744
+   },
+   {
+    "step": 2,
+    "value": 0.432451801742844
+   },
+   {
+    "step": 3,
+    "value": 0.5320860100637309
+   },
+   {
+    "step": 4,
+    "value": 0.5253695385794653
+   },
+   {
+    "step": 5,
+    "value": 0.5198795078308099
+   },
+   {
+    "step": 6,
+    "value": 0.5096160396659606
+   },
+   {
+    "step": 7,
+    "value": 0.5425524245337666
+   },
+   {
+    "step": 8,
+    "value": 0.5663864294593022
+   },
+   {
+    "step": 9,
+    "value": 0.5561956778279876
+   },
+   {
+    "step": 10,
+    "value": 0.5361733079803943
+   },
+   {
+    "step": 11,
+    "value": 0.5509006717306497
+   },
+   {
+    "step": 12,
+    "value": 0.5812830279549751
+   },
+   {
+    "step": 13,
+    "value": 0.5325283931568974
+   },
+   {
+    "step": 14,
+    "value": 0.5924476522980168
+   },
+   {
+    "step": 15,
+    "value": 0.5803755349678892
+   },
+   {
+    "step": 16,
+    "value": 0.5820398343397017
+   },
+   {
+    "step": 17,
+    "value": 0.5836303789288254
+   },
+   {
+    "step": 18,
+    "value": 0.5796962376398699
+   },
+   {
+    "step": 19,
+    "value": 0.5629398334478404
+   },
+   {
+    "step": 20,
+    "value": 0.5692469314660861
+   },
+   {
+    "step": 21,
+    "value": 0.5478904036910387
+   },
+   {
+    "step": 22,
+    "value": 0.5779741053620652
+   },
+   {
+    "step": 23,
+    "value": 0.5959499513208228
+   },
+   {
+    "step": 24,
+    "value": 0.579533473326186
+   },
+   {
+    "step": 25,
+    "value": 0.5532827269607199
+   },
+   {
+    "step": 26,
+    "value": 0.5284316811494183
+   },
+   {
+    "step": 27,
+    "value": 0.5234776102211116
+   },
+   {
+    "step": 28,
+    "value": 0.5560433946255061
+   },
+   {
+    "step": 29,
+    "value": 0.5444564768034911
+   },
+   {
+    "step": 30,
+    "value": 0.5512422067683826
+   },
+   {
+    "step": 31,
+    "value": 0.5667431447558255
+   },
+   {
+    "step": 32,
+    "value": 0.5447316222000697
+   },
+   {
+    "step": 33,
+    "value": 0.5611820552289044
+   }
+  ],
+  "params": {
+   "aggregate": "mean",
+   "attention": true,
+   "max_chunks": 3,
+   "regex": true
+  },
+  "run_id": "6548545d1c894701b796756ed38d0f1a",
+  "run_name": "trial-10",
+  "start_time": 1796754480275,
+  "status": "COMPLETE",
+  "study": {
+   "attrs": {
+    "idea": "lesson 4 as handed out",
+    "idea_author": "course",
+    "idea_id": "b3a2045df6197b2753a952d46942d02364c4de36796f58b66f6da447d85d9dd2",
+    "idea_name": "kooky-seahorse-04",
+    "idea_parents": "",
+    "objective": "macro_f1",
+    "origin": "notebook",
+    "search_space": "dataset=scotus | share=1 | max_chunks ~ logint(1, 234) | width=64 | heads=4 | attention in {false,true} | aggregate in {mean,weighted} | regex in {false,true} | dense=false | dropout=0 | lr=1e-3 | epochs=100",
+    "searched_axes": "aggregate,attention,max_chunks,regex"
+   },
+   "direction": "maximize"
+  },
+  "value": 0.5959499513208228
+ },
+ "schema": "mads-run/2",
+ "student": "Cloudy1055",
+ "submitted_at": "2026-12-11T05:01:25Z"
+}
