@@ -1,0 +1,1176 @@
+{
+ "code": {
+  "commit": "64985e061d8028bd17b65401233f291d87e31d3b",
+  "dirty": true,
+  "remote": "https://github.com/raoulg/MADS-MachineLearning-course.git"
+ },
+ "lesson": 4,
+ "run": {
+  "artifacts": {
+   "architecture.json": {
+    "flops_per_image": 1920,
+    "graph": {
+     "edges": [
+      {
+       "source": 0,
+       "target": 2
+      },
+      {
+       "source": 2,
+       "target": 3
+      },
+      {
+       "source": 3,
+       "target": 4
+      },
+      {
+       "source": 4,
+       "target": 5
+      },
+      {
+       "source": 5,
+       "target": 6
+      }
+     ],
+     "nodes": [
+      {
+       "attrs": {
+        "padded": true,
+        "stream": 0
+       },
+       "id": 0,
+       "input_shapes": [],
+       "kind": "input",
+       "name": "",
+       "output_shape": [
+        2,
+        18,
+        1024
+       ],
+       "params": null
+      },
+      {
+       "attrs": {
+        "padded": true,
+        "stream": 1
+       },
+       "id": 1,
+       "input_shapes": [],
+       "kind": "input",
+       "name": "",
+       "output_shape": [
+        2,
+        18,
+        58
+       ],
+       "params": null
+      },
+      {
+       "attrs": {},
+       "id": 2,
+       "input_shapes": [
+        [
+         2,
+         2,
+         1024
+        ]
+       ],
+       "kind": "Truncation",
+       "name": "projection",
+       "output_shape": [
+        2,
+        2,
+        64
+       ],
+       "params": 0
+      },
+      {
+       "attrs": {
+        "p": 0.3
+       },
+       "id": 3,
+       "input_shapes": [
+        [
+         2,
+         2,
+         64
+        ]
+       ],
+       "kind": "Dropout",
+       "name": "chunk_drop",
+       "output_shape": [
+        2,
+        2,
+        64
+       ],
+       "params": 0
+      },
+      {
+       "attrs": {},
+       "id": 4,
+       "input_shapes": [
+        [
+         2,
+         2,
+         64
+        ]
+       ],
+       "kind": "AttentionAggregator",
+       "name": "pooling",
+       "output_shape": [
+        2,
+        64
+       ],
+       "params": 65
+      },
+      {
+       "attrs": {
+        "hidden_size": 64,
+        "out_size": 13
+       },
+       "id": 5,
+       "input_shapes": [
+        [
+         2,
+         64
+        ]
+       ],
+       "kind": "Projection",
+       "name": "classifier",
+       "output_shape": [
+        2,
+        13
+       ],
+       "params": 845
+      },
+      {
+       "attrs": {},
+       "id": 6,
+       "input_shapes": [
+        [
+         2,
+         13
+        ]
+       ],
+       "kind": "output",
+       "name": "",
+       "output_shape": null,
+       "params": null
+      }
+     ]
+    },
+    "input_shape": [
+     [
+      2,
+      18,
+      1024
+     ],
+     [
+      2,
+      18,
+      58
+     ]
+    ],
+    "latency_us": 5.759,
+    "layers": [
+     {
+      "depth": 0,
+      "input_shape": [],
+      "leaf": false,
+      "name": "model",
+      "output_shape": [
+       2,
+       13
+      ],
+      "params": null,
+      "type": "Opinion"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       2,
+       1024
+      ],
+      "leaf": true,
+      "name": "projection",
+      "output_shape": [
+       2,
+       2,
+       64
+      ],
+      "params": 0,
+      "type": "Truncation"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       2,
+       64
+      ],
+      "leaf": true,
+      "name": "chunk_drop",
+      "output_shape": [
+       2,
+       2,
+       64
+      ],
+      "params": 0,
+      "type": "Dropout"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       2,
+       64
+      ],
+      "leaf": false,
+      "name": "pooling",
+      "output_shape": [
+       2,
+       64
+      ],
+      "params": null,
+      "type": "AttentionAggregator"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       2,
+       64
+      ],
+      "leaf": true,
+      "name": "attention",
+      "output_shape": [
+       2,
+       2,
+       1
+      ],
+      "params": 65,
+      "type": "Linear"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       64
+      ],
+      "leaf": false,
+      "name": "classifier",
+      "output_shape": [
+       2,
+       13
+      ],
+      "params": null,
+      "type": "Projection"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       64
+      ],
+      "leaf": true,
+      "name": "proj",
+      "output_shape": [
+       2,
+       13
+      ],
+      "params": 845,
+      "type": "Linear"
+     }
+    ],
+    "n_params": 910,
+    "n_trainable": 910,
+    "output_shape": [
+     2,
+     13
+    ],
+    "signature": "Truncation > Dropout > Linear(64->1) > Linear(64->13)",
+    "summary": "===================================================================================================================\nLayer (type:depth-idx)                   Input Shape               Output Shape              Param #\n===================================================================================================================\n_Unpadded                                [2, 18, 1024]             [2, 13]                   --\n\u251c\u2500Opinion: 1-1                           --                        [2, 13]                   --\n\u2502    \u2514\u2500Truncation: 2-1                   [2, 2, 1024]              [2, 2, 64]                --\n\u2502    \u2514\u2500Dropout: 2-2                      [2, 2, 64]                [2, 2, 64]                --\n\u2502    \u2514\u2500AttentionAggregator: 2-3          [2, 2, 64]                [2, 64]                   --\n\u2502    \u2502    \u2514\u2500Linear: 3-1                  [2, 2, 64]                [2, 2, 1]                 65\n\u2502    \u2514\u2500Projection: 2-4                   [2, 64]                   [2, 13]                   --\n\u2502    \u2502    \u2514\u2500Linear: 3-2                  [2, 64]                   [2, 13]                   845\n===================================================================================================================\nTotal params: 910\nTrainable params: 910\nNon-trainable params: 0\nTotal mult-adds (Units.MEGABYTES): 0.00\n===================================================================================================================\nInput size (MB): 0.16\nForward/backward pass size (MB): 0.00\nParams size (MB): 0.00\nEstimated Total Size (MB): 0.16\n==================================================================================================================="
+   },
+   "design.py": "\"\"\"The design of your study: a model over the chunks of a Supreme Court opinion, as a\r\nsupergraph, one typed stage per operation.\r\n\r\nAn opinion comes as two streams of the same chunks, each a `Padded` batch (lesson 4.3):\r\n`embed`, one bge vector of 1024 numbers per chunk, and `regex`, the 58 legal patterns of\r\n4.5 per chunk, standardised. The mask of a `Padded` batch is True where a chunk is real\r\nand False where it is padding; every stage that looks across chunks takes it.\r\n\r\nThe design projects every chunk, optionally lets the chunks attend to each other,\r\naggregates them to one vector, optionally adds the regex stream beside it, optionally\r\npasses it through a hidden layer, and scores the 13 issue areas.\r\n\r\nEvery block the search may leave out is a choice in `forward` (`if self.config.regex:`),\r\nand `@option(\"regex\")` on its stage names the axis of the search space that decides it.\r\nThe config a trial draws picks the subgraph that is built. `option` and `Design` are in\r\n`vectormesh.design`, the same for every lesson.\r\n\r\nThe choices of this design:\r\n\r\n- `width`: the numbers per chunk after the projection (4.3: 64);\r\n- `ends`: before the projection, only the first `ends_k` and the last `ends_k` real chunks\r\n  of every opinion, where the introduction and the conclusion stand; an opinion of fewer\r\n  than 2 x `ends_k` chunks keeps every chunk, once. Without it every chunk is read;\r\n- `projection`: `\"learned\"`, a Linear layer 1024 -> `width` that trains (1024 x `width`\r\n  parameters), `\"random\"`, a matrix drawn once from N(0, 1/`width`) with a fixed seed and\r\n  never trained: no parameters, the same FLOPs. A random projection keeps the distances\r\n  between chunks about the same (Johnson-Lindenstrauss), so it asks how much learning the\r\n  projection adds; or `\"first\"`, the first `width` of the 1024 numbers, the rest dropped:\r\n  no parameters, no FLOPs. bge was not trained to put its most telling numbers first;\r\n- `conv`: `conv_depth` blocks of Conv1D -> GELU -> Conv1D along the chunks, between the\r\n  projection and the attention, each with a skip around it: `x + block(x)`. A block's\r\n  first conv keeps the number of chunks, its second has stride `conv_stride`: 1 keeps\r\n  it, 2 halves it, and then the skip is a 1 x 1 conv with stride 2 and the mask shrinks\r\n  with the chunks. Every conv reads `conv_kernel` neighbouring chunks; padding chunks\r\n  are set to zero before every conv, so they add nothing to a window;\r\n- `attention`: attention over the chunks of an opinion before the aggregation, with\r\n  `heads` heads (4.3's attention head; vectormesh's `Attention` drops 10% of the\r\n  attention weights while it trains). It adds no position vectors, so it does not see\r\n  the order of the chunks (4.2.3). Within a chunk bge already attended; across\r\n  chunks this stage adds parameters the training opinions must train. The mean right\r\n  after it makes the pair a weighted mean of the chunks whose weights depend on the\r\n  other chunks of the opinion; a stage between them (the feed-forward layer of a\r\n  `TransformerBlock`, 4.2) would let the mixed chunks change before they are averaged;\r\n- `aggregate`: the mean of the real chunks (`\"mean\"`, 4.3), or a mean weighted by a\r\n  learned score per chunk (`\"weighted\"`): attention with one learned query of `width`\r\n  numbers, the same for every opinion, and the chunks as keys and values;\r\n- `regex`: the legal patterns as a second stream, their masked mean concatenated beside\r\n  the opinion's vector (4.5);\r\n- `chunk_dropout`: right after the projection, while training, a share of the numbers of\r\n  every chunk set to zero (and the rest scaled up), against overfitting; 0 leaves it out;\r\n- `dense`: a hidden layer of `width` numbers with GELU and `dropout` before the\r\n  classifier; without it the model is linear after the projection, up to the attention.\r\n- `moe`: after that hidden layer, or in its place, a mixture of `n_experts` experts behind a\r\n  router that runs one of them per opinion (top-1, as in lesson 3). An expert is a\r\n  hidden layer of `expert_width` numbers with GELU; every expert feeds one shared\r\n  classifier. No load-balancing loss is added, so the router may favour a few experts.\r\n\r\nRead it in atlas before you train anything: the shape on every arrow, and where a choice\r\nleaves a stage out.\r\n\r\n    atlas-code-nightly view notebooks/4_language/exercises\r\n\r\nRun it from the root of the course repository to build every combination of the options\r\nand see the shape after every stage:\r\n\r\n    uv run notebooks/4_language/exercises/designs.py\r\n\r\nTo design your own:\r\n\r\n1. Add a stage: a method of `Opinion` whose signature says the shape it takes and the\r\n   shape it gives, under `@jaxtyped(typechecker=beartype)`. Build its layers in\r\n   `__init__`, only when the config chooses it.\r\n2. If the search may leave it out, mark it `@option(\"<axis>\")`, give `Config` a field\r\n   `<axis>: bool = False`, and call it in `forward` under `if self.config.<axis>:`.\r\n3. Add the axis to `SPACE` in `study.py`: `\"<axis>\": Choice([False, True])`.\r\n\"\"\"\r\n\r\nfrom dataclasses import dataclass\r\nfrom typing import Literal, cast\r\n\r\nimport torch\r\nfrom beartype import beartype\r\nfrom jaxtyping import Bool, Float, jaxtyped\r\nfrom torch import Tensor, nn\r\nfrom vectormesh.components import (\r\n    Attention,\r\n    AttentionAggregator,\r\n    Conv1D,\r\n    Dense,\r\n    MaskedMeanAggregator,\r\n    Projection,\r\n    SparseMoE,\r\n)\r\nfrom vectormesh.design import Design, option\r\nfrom vectormesh.types import Padded\r\n\r\n\r\n@dataclass(frozen=True)\r\nclass Config:\r\n    \"\"\"The choices of the design. The search space draws them (`SPACE` in `study.py`);\r\n    a field the space leaves out keeps its default here.\"\"\"\r\n\r\n    width: int = 64  # numbers per chunk after the projection\r\n    ends_k: int = 2  # chunks from each end of an opinion that `ends` keeps\r\n    projection: Literal[\"learned\", \"random\", \"first\"] = \"learned\"\r\n    heads: int = 4  # heads of the attention over chunks; `width` must divide by it\r\n    aggregate: Literal[\"mean\", \"weighted\"] = \"mean\"\r\n    dropout: float = 0.0  # in the hidden layer of `dense`\r\n    chunk_dropout: float = 0.0  # on every chunk vector, right after the projection\r\n    conv_kernel: int = 3  # neighbouring chunks one conv reads; odd\r\n    conv_stride: int = 1  # of the second conv of a block: 1 or 2\r\n    conv_depth: int = 1  # blocks of Conv1D -> GELU -> Conv1D, each with a skip\r\n    n_experts: int = 4  # experts behind the router of `moe`\r\n    expert_width: int = 32  # numbers out of each expert of `moe`\r\n    conv: bool = False\r\n    moe: bool = False\r\n    attention: bool = False\r\n    regex: bool = False\r\n    dense: bool = False\r\n    ends: bool = False\r\n\r\n\r\nclass RandomProjection(nn.Module):\r\n    \"\"\"A fixed random projection, `dim` -> `width`: a matrix drawn once from N(0, 1/width)\r\n    with seed `seed`, kept as a buffer, so it never trains and counts no parameters.\"\"\"\r\n\r\n    weight: Tensor\r\n\r\n    def __init__(self, dim: int, width: int, seed: int = 0) -> None:\r\n        super().__init__()\r\n        draw = torch.Generator().manual_seed(seed)\r\n        self.register_buffer(\r\n            \"weight\", torch.randn(dim, width, generator=draw) / width**0.5\r\n        )\r\n\r\n    def forward(self, x: Tensor) -> Tensor:\r\n        return x @ self.weight\r\n\r\n\r\nclass Truncation(nn.Module):\r\n    \"\"\"The first `width` numbers of every vector, the rest dropped: no parameters.\"\"\"\r\n\r\n    def __init__(self, width: int) -> None:\r\n        super().__init__()\r\n        self.width = width\r\n\r\n    def forward(self, x: Tensor) -> Tensor:\r\n        return x[..., : self.width]\r\n\r\n\r\nclass Opinion(nn.Module):\r\n    \"\"\"An opinion's two streams in, a score per issue area out. Each stage is a method\r\n    whose signature states the shape it takes and the shape it gives, in the widths this\r\n    model was built with, and `@jaxtyped` checks that statement on every call.\"\"\"\r\n\r\n    mixing: Attention\r\n    hidden_layer: Dense\r\n    experts: SparseMoE\r\n    first_convs: nn.ModuleList\r\n    second_convs: nn.ModuleList\r\n    skip_convs: nn.ModuleList\r\n\r\n    def __init__(\r\n        self, config: Config, dim: int, n_patterns: int, n_classes: int\r\n    ) -> None:\r\n        super().__init__()\r\n        if config.width < 1:\r\n            raise ValueError(\r\n                \"Opinion: width must be at least 1; the masked mean with one linear \"\r\n                \"layer and no projection is the baseline, which study.py measures by \"\r\n                \"itself\"\r\n            )\r\n        if config.attention and config.width % config.heads:\r\n            raise ValueError(\r\n                f\"Opinion: width {config.width} does not split over {config.heads} \"\r\n                \"heads; pick a width that divides by heads\"\r\n            )\r\n        self.config = config\r\n        self.dim, self.n_patterns, self.n_classes = dim, n_patterns, n_classes\r\n        self.width = config.width\r\n        if config.ends and config.ends_k < 1:\r\n            raise ValueError(\r\n                f\"Opinion: ends_k {config.ends_k} must be at least 1 chunk from each end\"\r\n            )\r\n        if config.projection not in (\"learned\", \"random\", \"first\"):\r\n            raise ValueError(\r\n                \"Opinion: projection is learned, random or first, not \"\r\n                f\"{config.projection!r}\"\r\n            )\r\n        if config.projection == \"first\" and config.width > dim:\r\n            raise ValueError(\r\n                f\"Opinion: width {config.width} is more than the {dim} numbers\"\r\n            )\r\n        self.projection = {\r\n            \"learned\": lambda: Projection(dim, config.width),\r\n            \"random\": lambda: RandomProjection(dim, config.width),\r\n            \"first\": lambda: Truncation(config.width),\r\n        }[config.projection]()\r\n        self.chunk_drop = nn.Dropout(config.chunk_dropout)\r\n        if config.conv:\r\n            if config.conv_kernel % 2 == 0 or config.conv_stride not in (1, 2):\r\n                raise ValueError(\r\n                    f\"Opinion: conv_kernel {config.conv_kernel} must be odd (a middle \"\r\n                    f\"chunk) and conv_stride {config.conv_stride} 1 or 2\"\r\n                )\r\n            k, w, s = config.conv_kernel, config.width, config.conv_stride\r\n            # a block: Conv1D (stride 1) -> GELU -> Conv1D (stride `conv_stride`)\r\n            self.first_convs = nn.ModuleList(\r\n                Conv1D(w, w, k, padding=k // 2) for _ in range(config.conv_depth)\r\n            )\r\n            self.second_convs = nn.ModuleList(\r\n                Conv1D(w, w, k, stride=s, padding=k // 2)\r\n                for _ in range(config.conv_depth)\r\n            )\r\n            if s > 1:\r\n                # the skip takes the block's input to the shape of its output\r\n                self.skip_convs = nn.ModuleList(\r\n                    Conv1D(w, w, 1, stride=s) for _ in range(config.conv_depth)\r\n                )\r\n            self.gelu = nn.GELU()\r\n        # an optional stage's layers exist only in the subgraph that uses them, so\r\n        # n_params counts what the trial trained\r\n        if config.attention:\r\n            self.mixing = Attention(config.width, num_heads=config.heads)\r\n        self.pooling = (\r\n            AttentionAggregator(config.width)\r\n            if config.aggregate == \"weighted\"\r\n            else MaskedMeanAggregator()\r\n        )\r\n        self.mean = MaskedMeanAggregator()\r\n        self.d_fused = config.width + (n_patterns if config.regex else 0)\r\n        if config.dense:\r\n            self.hidden_layer = Dense(\r\n                self.d_fused, config.width, dropout=config.dropout\r\n            )\r\n        # the experts read what comes before them: the hidden layer's output with\r\n        # `dense`, otherwise the fused features\r\n        self.d_moe = config.width if config.dense else self.d_fused\r\n        if config.moe:\r\n            self.experts = SparseMoE(\r\n                [\r\n                    Dense(self.d_moe, config.expert_width)\r\n                    for _ in range(config.n_experts)\r\n                ],\r\n                self.d_moe,\r\n                config.expert_width,\r\n                k=1,\r\n            )\r\n        self.d_head = (\r\n            config.expert_width\r\n            if config.moe\r\n            else config.width\r\n            if config.dense\r\n            else self.d_fused\r\n        )\r\n        self.classifier = Projection(self.d_head, n_classes)\r\n\r\n    @option(\"ends\")\r\n    @jaxtyped(typechecker=beartype)\r\n    def ends(\r\n        self,\r\n        chunks: Float[Tensor, \"batch chunks {self.dim}\"],\r\n        mask: Bool[Tensor, \"batch chunks\"],\r\n    ) -> tuple[Float[Tensor, \"batch fewer {self.dim}\"], Bool[Tensor, \"batch fewer\"]]:\r\n        \"\"\"The first and the last `ends_k` real chunks: introduction and conclusion\"\"\"\r\n        k = self.config.ends_k\r\n        n = mask.sum(1, keepdim=True)  # real chunks per opinion, (batch, 1)\r\n        j = torch.arange(2 * k, device=chunks.device).unsqueeze(0)  # (1, 2k)\r\n        first = j < k\r\n        at = torch.where(first, j, n - 2 * k + j)  # the place of each kept chunk\r\n        # a first chunk is kept if the opinion has it; a last one if it is no first one\r\n        keep = torch.where(first, j < n, at >= k) & (at >= 0)\r\n        at = at.clamp(0, chunks.shape[1] - 1)\r\n        picked = chunks.gather(1, at.unsqueeze(-1).expand(-1, -1, chunks.shape[2]))\r\n        return picked * keep.unsqueeze(-1), keep\r\n\r\n    @jaxtyped(typechecker=beartype)\r\n    def project(\r\n        self, chunks: Float[Tensor, \"batch chunks {self.dim}\"]\r\n    ) -> Float[Tensor, \"batch chunks {self.width}\"]:\r\n        return self.projection(chunks)\r\n\r\n    @jaxtyped(typechecker=beartype)\r\n    def drop(\r\n        self, chunks: Float[Tensor, \"batch chunks {self.width}\"]\r\n    ) -> Float[Tensor, \"batch chunks {self.width}\"]:\r\n        \"\"\"Dropout: zeroes a `chunk_dropout` share of every chunk's numbers in training\"\"\"\r\n        return self.chunk_drop(chunks)\r\n\r\n    @option(\"conv\")\r\n    @jaxtyped(typechecker=beartype)\r\n    def convolve(\r\n        self,\r\n        chunks: Float[Tensor, \"batch chunks {self.width}\"],\r\n        mask: Bool[Tensor, \"batch chunks\"],\r\n    ) -> tuple[Float[Tensor, \"batch fewer {self.width}\"], Bool[Tensor, \"batch fewer\"]]:\r\n        \"\"\"`conv_depth` blocks, each Conv1D -> GELU -> Conv1D plus a skip\"\"\"\r\n        for i in range(self.config.conv_depth):\r\n            chunks = chunks * mask.unsqueeze(-1)  # padding reads as zero\r\n            block = self.conv1(chunks, i)\r\n            block = self.activate(block)\r\n            block = self.conv2(block * mask.unsqueeze(-1), i)\r\n            skip = self.conv_skip(chunks, i)\r\n            block = block + skip\r\n            chunks = block\r\n            mask = cast(Conv1D, self.second_convs[i]).output_mask(mask)\r\n        return chunks, mask\r\n\r\n    @jaxtyped(typechecker=beartype)\r\n    def conv1(\r\n        self, chunks: Float[Tensor, \"batch chunks {self.width}\"], i: int\r\n    ) -> Float[Tensor, \"batch chunks {self.width}\"]:\r\n        \"\"\"Conv1D, stride 1: keeps the number of chunks\"\"\"\r\n        return self.first_convs[i](chunks)\r\n\r\n    @jaxtyped(typechecker=beartype)\r\n    def activate(\r\n        self, chunks: Float[Tensor, \"batch chunks {self.width}\"]\r\n    ) -> Float[Tensor, \"batch chunks {self.width}\"]:\r\n        \"\"\"GELU\"\"\"\r\n        return self.gelu(chunks)\r\n\r\n    @jaxtyped(typechecker=beartype)\r\n    def conv2(\r\n        self, chunks: Float[Tensor, \"batch chunks {self.width}\"], i: int\r\n    ) -> Float[Tensor, \"batch fewer {self.width}\"]:\r\n        \"\"\"Conv1D, stride `conv_stride`: 2 halves the number of chunks\"\"\"\r\n        return self.second_convs[i](chunks)\r\n\r\n    @jaxtyped(typechecker=beartype)\r\n    def conv_skip(\r\n        self, chunks: Float[Tensor, \"batch chunks {self.width}\"], i: int\r\n    ) -> Float[Tensor, \"batch fewer {self.width}\"]:\r\n        \"\"\"Skip: the block's input itself, or a 1 x 1 conv with stride 2\"\"\"\r\n        return self.skip_convs[i](chunks) if self.config.conv_stride > 1 else chunks\r\n\r\n    @option(\"attention\")\r\n    @jaxtyped(typechecker=beartype)\r\n    def attend(\r\n        self,\r\n        chunks: Float[Tensor, \"batch chunks {self.width}\"],\r\n        mask: Bool[Tensor, \"batch chunks\"],\r\n    ) -> Float[Tensor, \"batch chunks {self.width}\"]:\r\n        return self.mixing(Padded(chunks, mask)).values  # padding is never attended to\r\n\r\n    @jaxtyped(typechecker=beartype)\r\n    def aggregate(\r\n        self,\r\n        chunks: Float[Tensor, \"batch chunks {self.width}\"],\r\n        mask: Bool[Tensor, \"batch chunks\"],\r\n    ) -> Float[Tensor, \"batch {self.width}\"]:\r\n        return self.pooling(Padded(chunks, mask))\r\n\r\n    @option(\"regex\")\r\n    @jaxtyped(typechecker=beartype)\r\n    def patterns(\r\n        self,\r\n        regex: Float[Tensor, \"batch chunks {self.n_patterns}\"],\r\n        mask: Bool[Tensor, \"batch chunks\"],\r\n    ) -> Float[Tensor, \"batch {self.n_patterns}\"]:\r\n        return self.mean(Padded(regex, mask))  # the standardised share per pattern\r\n\r\n    @jaxtyped(typechecker=beartype)\r\n    def fuse(\r\n        self,\r\n        opinion: Float[Tensor, \"batch {self.width}\"],\r\n        shares: Float[Tensor, \"batch {self.n_patterns}\"],\r\n    ) -> Float[Tensor, \"batch {self.d_fused}\"]:\r\n        return torch.cat([opinion, shares], dim=-1)\r\n\r\n    @option(\"dense\")\r\n    @jaxtyped(typechecker=beartype)\r\n    def hidden(\r\n        self, features: Float[Tensor, \"batch {self.d_fused}\"]\r\n    ) -> Float[Tensor, \"batch {self.width}\"]:\r\n        return self.hidden_layer(features)\r\n\r\n    @option(\"moe\")\r\n    @jaxtyped(typechecker=beartype)\r\n    def mixture(\r\n        self, features: Float[Tensor, \"batch {self.d_moe}\"]\r\n    ) -> Float[Tensor, \"batch {self.d_head}\"]:\r\n        \"\"\"MoE: the router runs one expert (Linear, GELU) per opinion\"\"\"\r\n        return self.experts(features)\r\n\r\n    @jaxtyped(typechecker=beartype)\r\n    def classify(\r\n        self, features: Float[Tensor, \"batch {self.d_head}\"]\r\n    ) -> Float[Tensor, \"batch {self.n_classes}\"]:\r\n        return self.classifier(features)\r\n\r\n    @jaxtyped(typechecker=beartype)\r\n    def forward(\r\n        self, streams: tuple[Padded, Padded]\r\n    ) -> Float[Tensor, \"batch {self.n_classes}\"]:\r\n        embed, regex = streams\r\n        chunks, mask = embed.values, embed.mask\r\n        if self.config.ends:\r\n            chunks, mask = self.ends(chunks, mask)\r\n        chunks = self.project(chunks)\r\n        chunks = self.drop(chunks)\r\n        if self.config.conv:\r\n            chunks, mask = self.convolve(chunks, mask)\r\n        if self.config.attention:\r\n            chunks = self.attend(chunks, mask)\r\n        features = self.aggregate(chunks, mask)\r\n        if self.config.regex:\r\n            features = self.fuse(features, self.patterns(regex.values, regex.mask))\r\n        if self.config.dense:\r\n            features = self.hidden(features)\r\n        if self.config.moe:\r\n            features = self.mixture(features)\r\n        return self.classify(features)\r\n\r\n\r\n# The model and the config that switches its options, as the study reads them.\r\nDESIGN = Design(Opinion, Config)\r\n\r\n\r\nif __name__ == \"__main__\":\r\n    # Two opinions of 5 chunks, the second with 2 chunks of padding, as the loader gives\r\n    # them: enough to trace every shape.\r\n    mask = torch.tensor([[True] * 5, [True] * 3 + [False] * 2])\r\n    streams = (\r\n        Padded(torch.randn(2, 5, 1024), mask),\r\n        Padded(torch.randn(2, 5, 58), mask),\r\n    )\r\n    DESIGN.show(streams, dim=1024, n_patterns=58, n_classes=13)\r\n\r\n    # the deepest corner of the grid: 5 blocks with stride 2 and kernel 7, on 64 chunks\r\n    deep = Config(conv=True, conv_depth=5, conv_stride=2, conv_kernel=7, attention=True)\r\n    mask64 = torch.tensor([[True] * 64, [True] * 20 + [False] * 44])\r\n    long = (\r\n        Padded(torch.randn(2, 64, 1024), mask64),\r\n        Padded(torch.randn(2, 64, 58), mask64),\r\n    )\r\n    model = DESIGN.build(deep, dim=1024, n_patterns=58, n_classes=13)\r\n    print(\"conv_depth=5 conv_stride=2 conv_kernel=7 attention, 64 chunks\")\r\n    for step in DESIGN.trace(model, long):\r\n        print(f\"  {step.stage:<12} {step.shape}\")\r\n"
+  },
+  "attrs": {
+   "accuracy": [
+    0.316,
+    0.418,
+    0.448,
+    0.464,
+    0.474,
+    0.482,
+    0.488,
+    0.502,
+    0.512,
+    0.524,
+    0.524,
+    0.54,
+    0.548,
+    0.546,
+    0.558,
+    0.558,
+    0.562,
+    0.564,
+    0.568,
+    0.568,
+    0.576,
+    0.576,
+    0.576,
+    0.58,
+    0.58,
+    0.582,
+    0.586,
+    0.584,
+    0.584,
+    0.584,
+    0.588,
+    0.59,
+    0.584,
+    0.596,
+    0.596,
+    0.6,
+    0.608,
+    0.594,
+    0.612,
+    0.596,
+    0.598,
+    0.614,
+    0.6,
+    0.612,
+    0.604,
+    0.612,
+    0.606,
+    0.612,
+    0.606,
+    0.612,
+    0.608,
+    0.606
+   ],
+   "aggregate": "weighted",
+   "architecture": "Truncation > Dropout > Linear(64->1) > Linear(64->13)",
+   "attention": false,
+   "chunk_dropout": 0.3,
+   "chunks_read": 18,
+   "config": {
+    "aggregate": "weighted",
+    "attention": false,
+    "chunk_dropout": 0.3,
+    "conv": false,
+    "conv_depth": 1,
+    "conv_kernel": 3,
+    "conv_stride": 1,
+    "dataset": "scotus",
+    "dense": false,
+    "dropout": 0.0,
+    "ends": true,
+    "ends_k": 1,
+    "epochs": 100,
+    "expert_width": 32,
+    "heads": 4,
+    "lr": 0.001,
+    "max_chunks": 234,
+    "moe": false,
+    "n_experts": 4,
+    "projection": "first",
+    "regex": false,
+    "share": 1.0,
+    "width": 64
+   },
+   "confusion": {
+    "classes": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13"
+    ],
+    "counts": [
+     [
+      88,
+      3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      4,
+      4,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      10,
+      51,
+      5,
+      0,
+      0,
+      0,
+      1,
+      7,
+      7,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      7,
+      9,
+      22,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      6,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      8,
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      20,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      4,
+      2,
+      0,
+      0,
+      0,
+      1,
+      86,
+      8,
+      0,
+      0,
+      2,
+      0
+     ],
+     [
+      7,
+      5,
+      2,
+      0,
+      0,
+      0,
+      5,
+      24,
+      27,
+      0,
+      0,
+      2,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      4,
+      7,
+      4,
+      0,
+      1,
+      1,
+      0
+     ],
+     [
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      2,
+      0,
+      0,
+      13,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "conv": false,
+   "conv_depth": 1,
+   "conv_kernel": 3,
+   "conv_stride": 1,
+   "dataset": "scotus",
+   "dense": false,
+   "dim": 1024,
+   "dropout": 0.0,
+   "epochs": 100,
+   "expert_width": 32,
+   "flops_per_image": 1920,
+   "heads": 4,
+   "latency_us": 5.759,
+   "lr": 0.001,
+   "macro_f1": [
+    0.09565,
+    0.12114,
+    0.13248,
+    0.13898,
+    0.14519,
+    0.15166,
+    0.16156,
+    0.18687,
+    0.19974,
+    0.21323,
+    0.22048,
+    0.24248,
+    0.25926,
+    0.25799,
+    0.27012,
+    0.26966,
+    0.27833,
+    0.28247,
+    0.28378,
+    0.28998,
+    0.29419,
+    0.29901,
+    0.29715,
+    0.29879,
+    0.30123,
+    0.30035,
+    0.30724,
+    0.30537,
+    0.30372,
+    0.30364,
+    0.31366,
+    0.31094,
+    0.30632,
+    0.31879,
+    0.32039,
+    0.32449,
+    0.33163,
+    0.3192,
+    0.33182,
+    0.3144,
+    0.31897,
+    0.33848,
+    0.32474,
+    0.32714,
+    0.32843,
+    0.33313,
+    0.33131,
+    0.33011,
+    0.33204,
+    0.33568,
+    0.33283,
+    0.33228
+   ],
+   "macro_recall": [
+    0.1238,
+    0.16296,
+    0.17592,
+    0.18326,
+    0.18825,
+    0.19198,
+    0.19766,
+    0.21195,
+    0.22249,
+    0.23622,
+    0.2392,
+    0.25698,
+    0.27089,
+    0.27004,
+    0.28171,
+    0.27885,
+    0.28672,
+    0.29189,
+    0.29367,
+    0.29798,
+    0.30225,
+    0.30624,
+    0.30601,
+    0.30826,
+    0.31081,
+    0.30932,
+    0.31791,
+    0.31467,
+    0.31494,
+    0.31425,
+    0.32639,
+    0.32377,
+    0.31875,
+    0.33018,
+    0.33355,
+    0.33735,
+    0.34677,
+    0.33405,
+    0.34707,
+    0.3282,
+    0.33353,
+    0.35283,
+    0.33839,
+    0.34036,
+    0.34399,
+    0.34812,
+    0.34634,
+    0.34485,
+    0.34646,
+    0.3494,
+    0.34741,
+    0.34646
+   ],
+   "max_chunks": 234,
+   "metrics": {
+    "accuracy": 0.614,
+    "f1": {
+     "1": 0.78924,
+     "10": 0.0,
+     "11": 0.0,
+     "12": 0.61905,
+     "13": 0.0,
+     "2": 0.61818,
+     "3": 0.57895,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 0.70175,
+     "8": 0.67451,
+     "9": 0.4186
+    },
+    "macro_f1": 0.33848,
+    "macro_recall": 0.35283,
+    "precision": {
+     "1": 0.72131,
+     "10": 0.0,
+     "11": 0.0,
+     "12": 0.65,
+     "13": 0.0,
+     "2": 0.60714,
+     "3": 0.64706,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 0.64516,
+     "8": 0.56954,
+     "9": 0.47368
+    },
+    "recall": {
+     "1": 0.87129,
+     "10": 0.0,
+     "11": 0.0,
+     "12": 0.59091,
+     "13": 0.0,
+     "2": 0.62963,
+     "3": 0.52381,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 0.76923,
+     "8": 0.82692,
+     "9": 0.375
+    }
+   },
+   "moe": false,
+   "n_experts": 4,
+   "n_params": 910,
+   "n_patterns": 58,
+   "n_train": 4000,
+   "regex": false,
+   "role": "trial",
+   "run_id": "c6494935d9424b46bdc84add497ef18d",
+   "session": "2026-12-11 13:24:38",
+   "share": 1.0,
+   "steps_per_epoch": 63,
+   "test_loss": [
+    2.08239,
+    1.95554,
+    1.86987,
+    1.7991,
+    1.73932,
+    1.6873,
+    1.6422,
+    1.60276,
+    1.56799,
+    1.53809,
+    1.50942,
+    1.4866,
+    1.46427,
+    1.44442,
+    1.4266,
+    1.41053,
+    1.39591,
+    1.3822,
+    1.37051,
+    1.35888,
+    1.34997,
+    1.34101,
+    1.33138,
+    1.32334,
+    1.31482,
+    1.30736,
+    1.30068,
+    1.29438,
+    1.28896,
+    1.28306,
+    1.27726,
+    1.27283,
+    1.26864,
+    1.26523,
+    1.26035,
+    1.25708,
+    1.25299,
+    1.24906,
+    1.24583,
+    1.24393,
+    1.24052,
+    1.23837,
+    1.23598,
+    1.23409,
+    1.23102,
+    1.22971,
+    1.22678,
+    1.22483,
+    1.22258,
+    1.22034,
+    1.2182,
+    1.2169
+   ],
+   "train_loss": [
+    2.28722,
+    2.0218,
+    1.91917,
+    1.8528,
+    1.78783,
+    1.73623,
+    1.68758,
+    1.64364,
+    1.61057,
+    1.58048,
+    1.55173,
+    1.53069,
+    1.51856,
+    1.49367,
+    1.48339,
+    1.45875,
+    1.43995,
+    1.44142,
+    1.42699,
+    1.4259,
+    1.41293,
+    1.40835,
+    1.39044,
+    1.39156,
+    1.39107,
+    1.37853,
+    1.3826,
+    1.36487,
+    1.35669,
+    1.35586,
+    1.35316,
+    1.33806,
+    1.34921,
+    1.34383,
+    1.33593,
+    1.33749,
+    1.32391,
+    1.33688,
+    1.32891,
+    1.31535,
+    1.31523,
+    1.32454,
+    1.3249,
+    1.31089,
+    1.30954,
+    1.32039,
+    1.32219,
+    1.3209,
+    1.31837,
+    1.31383,
+    1.31073,
+    1.30696
+   ],
+   "train_seconds": 28.011,
+   "width": 64
+  },
+  "distributions": {
+   "ends": {
+    "attributes": {
+     "choices": [
+      false,
+      true
+     ]
+    },
+    "name": "CategoricalDistribution"
+   },
+   "ends_k": {
+    "attributes": {
+     "choices": [
+      1,
+      2,
+      4
+     ]
+    },
+    "name": "CategoricalDistribution"
+   },
+   "projection": {
+    "attributes": {
+     "choices": [
+      "learned",
+      "random",
+      "first"
+     ]
+    },
+    "name": "CategoricalDistribution"
+   }
+  },
+  "end_time": 1796993872709,
+  "experiment": "lesson4-study-paul-6-squeezers-front-last-page",
+  "intermediate": [
+   {
+    "step": 0,
+    "value": 0.0956520826741856
+   },
+   {
+    "step": 1,
+    "value": 0.121137596377981
+   },
+   {
+    "step": 2,
+    "value": 0.13248315557426676
+   },
+   {
+    "step": 3,
+    "value": 0.13897615541708178
+   },
+   {
+    "step": 4,
+    "value": 0.1451877595633211
+   },
+   {
+    "step": 5,
+    "value": 0.15166234715166904
+   },
+   {
+    "step": 6,
+    "value": 0.16155719127090076
+   },
+   {
+    "step": 7,
+    "value": 0.18687398982117792
+   },
+   {
+    "step": 8,
+    "value": 0.19974262889562439
+   },
+   {
+    "step": 9,
+    "value": 0.21323000548324209
+   },
+   {
+    "step": 10,
+    "value": 0.22047882613493475
+   },
+   {
+    "step": 11,
+    "value": 0.24247690906001693
+   },
+   {
+    "step": 12,
+    "value": 0.25925826124743656
+   },
+   {
+    "step": 13,
+    "value": 0.257990099963477
+   },
+   {
+    "step": 14,
+    "value": 0.27011813841645194
+   },
+   {
+    "step": 15,
+    "value": 0.26965623632306923
+   },
+   {
+    "step": 16,
+    "value": 0.27833246644924964
+   },
+   {
+    "step": 17,
+    "value": 0.2824689922913167
+   },
+   {
+    "step": 18,
+    "value": 0.28377805381452553
+   },
+   {
+    "step": 19,
+    "value": 0.2899764823649823
+   },
+   {
+    "step": 20,
+    "value": 0.2941867596138781
+   },
+   {
+    "step": 21,
+    "value": 0.29900989433781705
+   },
+   {
+    "step": 22,
+    "value": 0.2971543121583805
+   },
+   {
+    "step": 23,
+    "value": 0.29878621259558147
+   },
+   {
+    "step": 24,
+    "value": 0.3012342894291945
+   },
+   {
+    "step": 25,
+    "value": 0.30035485430160214
+   },
+   {
+    "step": 26,
+    "value": 0.30724096642429133
+   },
+   {
+    "step": 27,
+    "value": 0.3053736725382661
+   },
+   {
+    "step": 28,
+    "value": 0.3037181304070299
+   },
+   {
+    "step": 29,
+    "value": 0.3036393805854196
+   },
+   {
+    "step": 30,
+    "value": 0.31366275785727926
+   },
+   {
+    "step": 31,
+    "value": 0.31093692640060033
+   },
+   {
+    "step": 32,
+    "value": 0.3063201694867716
+   },
+   {
+    "step": 33,
+    "value": 0.3187886955676457
+   },
+   {
+    "step": 34,
+    "value": 0.3203908047493917
+   },
+   {
+    "step": 35,
+    "value": 0.3244881252001784
+   },
+   {
+    "step": 36,
+    "value": 0.33163093557806916
+   },
+   {
+    "step": 37,
+    "value": 0.3191987670248484
+   },
+   {
+    "step": 38,
+    "value": 0.3318230833537038
+   },
+   {
+    "step": 39,
+    "value": 0.31439944220285404
+   },
+   {
+    "step": 40,
+    "value": 0.31897017032382874
+   },
+   {
+    "step": 41,
+    "value": 0.33848333191239977
+   },
+   {
+    "step": 42,
+    "value": 0.3247397824800252
+   },
+   {
+    "step": 43,
+    "value": 0.32713882087614315
+   },
+   {
+    "step": 44,
+    "value": 0.32842756959225067
+   },
+   {
+    "step": 45,
+    "value": 0.33313128315236856
+   },
+   {
+    "step": 46,
+    "value": 0.33130520262116125
+   },
+   {
+    "step": 47,
+    "value": 0.33011313876285614
+   },
+   {
+    "step": 48,
+    "value": 0.3320434576672783
+   },
+   {
+    "step": 49,
+    "value": 0.3356792864822579
+   },
+   {
+    "step": 50,
+    "value": 0.33283122350960803
+   },
+   {
+    "step": 51,
+    "value": 0.3322800566981687
+   }
+  ],
+  "params": {
+   "ends": true,
+   "ends_k": 1,
+   "projection": "first"
+  },
+  "run_id": "c6494935d9424b46bdc84add497ef18d",
+  "run_name": "trial-39",
+  "start_time": 1796993837511,
+  "status": "COMPLETE",
+  "study": {
+   "attrs": {
+    "budget": {
+     "epochs": 100,
+     "machine": "Windows AMD64",
+     "measured_on": "lesson4-notebook",
+     "minutes": 60.0,
+     "n_trials": 230,
+     "repeats": 1,
+     "searched_axes": 3,
+     "seconds_per_trial": 15.5,
+     "trials_per_axis": 76.7
+    },
+    "expects": "squeezer and page vectors have influence on macro F1",
+    "idea": "trying to make a model with less parameters than the head that does relatively well",
+    "idea_author": "paul1997dijk",
+    "idea_id": "1e9050e89b00feacbb427a0f98e1cb08fde0ddf575346a51427203c27d080f33",
+    "idea_name": "foamy-newt-80",
+    "idea_parents": "chipper-caterpillar-68",
+    "objective": "macro_f1",
+    "origin": "study",
+    "search_space": "dataset=scotus | share=1 | max_chunks=234 | width=64 | ends in {false,true} | ends_k in {1,2,4} | projection in {learned,random,first} | heads=4 | conv=false | conv_kernel=3 | conv_stride=1 | conv_depth=1 | moe=false | n_experts=4 | expert_width=32 | attention=false | aggregate=weighted | regex=false | dense=false | dropout=0 | chunk_dropout=0.3 | lr=1e-3 | epochs=100",
+    "searched_axes": "ends,ends_k,projection",
+    "space_is_default": false,
+    "study": "paul-6-squeezers-front-last-page"
+   },
+   "direction": "maximize"
+  },
+  "value": 0.33848333191239977
+ },
+ "schema": "mads-run/2",
+ "student": "paul1997dijk",
+ "submitted_at": "2026-12-11T13:31:07Z"
+}
